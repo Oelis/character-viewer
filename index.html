@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Viewer</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header id="topbar">
+  <a href="#/" class="brand">Character Viewer</a>
+  <nav>
+    <a href="#/" data-nav="gallery">Gallery</a>
+    <a href="#/import" data-nav="import">Import</a>
+  </nav>
+</header>
+
+<!-- ===================== Gallery ===================== -->
+<section id="gallery" hidden>
+  <div class="gallery-head">
+    <input id="gSearch" type="search" placeholder="Search characters or games…" autocomplete="off">
+    <div id="gGames" class="chips"></div>
+  </div>
+  <div id="gList"></div>
+  <div id="gEmpty" class="empty" hidden></div>
+</section>
+
+<!-- ===================== Workspace (viewer + import) ===================== -->
+<section id="workspace" hidden>
+  <aside id="side">
+    <div id="viewInfo">
+      <div class="nav-row">
+        <a href="#/" class="back">← All characters</a>
+        <span class="prevnext">
+          <button id="prevChar" title="Previous character">‹</button>
+          <button id="nextChar" title="Next character">›</button>
+        </span>
+      </div>
+      <h2 id="vName"></h2>
+      <div id="vGame" class="muted"></div>
+      <div id="vNotes" class="notes"></div>
+    </div>
+    <div id="importInfo" hidden>
+      <h2>Import a character</h2>
+      <p class="muted">Drop an <b>.fbx</b> or <b>.glb</b> with its textures onto the view, or:</p>
+      <label class="btn primary block">Choose files…
+        <input id="iFiles" type="file" multiple accept=".fbx,.glb,.gltf,.png,.jpg,.jpeg,.tga,.bmp,.webp" hidden>
+      </label>
+      <div id="iSource" class="muted small"></div>
+    </div>
+    <div class="section-label"><span id="clipCount">Animations</span></div>
+    <input id="clipSearch" type="search" placeholder="Filter animations…" autocomplete="off">
+    <ul id="clips"></ul>
+    <div id="toggles">
+      <label><input type="checkbox" id="tLoop" checked> Loop</label>
+      <label><input type="checkbox" id="tSkeleton"> Skeleton</label>
+      <label><input type="checkbox" id="tGrid" checked> Grid</label>
+      <label><input type="checkbox" id="tWire"> Wireframe</label>
+    </div>
+    <div class="hint"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> frame · <kbd>↑</kbd><kbd>↓</kbd> clip · <kbd>F</kbd> frame model</div>
+  </aside>
+
+  <main id="stageWrap">
+    <div id="stage"></div>
+    <div id="dropHint" hidden>Drop an .fbx / .glb (and its textures) here</div>
+    <div id="loading" hidden><div class="spinner"></div><div id="loadingText">Loading…</div><div class="bar"><div id="loadingBar"></div></div></div>
+    <div id="stageMsg" hidden></div>
+    <button id="copyLink" class="floating" title="Copy a link to this character and animation">Copy link</button>
+  </main>
+
+  <aside id="importPanel" hidden>
+    <h3>Details</h3>
+    <label class="field">Game
+      <input id="iGame" list="gameList" placeholder="e.g. My Game" autocomplete="off">
+      <datalist id="gameList"></datalist>
+    </label>
+    <label class="field">Character name
+      <input id="iName" placeholder="e.g. Nightcrawler" autocomplete="off">
+    </label>
+    <div class="field">Folder <code id="iFolder">characters/…</code></div>
+    <label class="field">Default animation
+      <select id="iDefault"></select>
+    </label>
+    <label class="field">Notes (optional)
+      <textarea id="iNotes" rows="2"></textarea>
+    </label>
+    <h3>Thumbnail</h3>
+    <div class="thumb-row">
+      <img id="iThumb" alt="">
+      <button id="iCapture">Use current view</button>
+    </div>
+    <h3>Publish</h3>
+    <p class="muted small">Converts to a single <b>.glb</b> (textures and all animations inside).</p>
+    <button id="iSave" class="btn primary block" disabled>Save to site</button>
+    <button id="iZip" class="btn block" disabled>Download .zip</button>
+    <div id="iStatus" class="small"></div>
+  </aside>
+
+  <footer id="controls">
+    <button id="bPrev" title="Previous frame (←)">⏮</button>
+    <button id="bPlay" title="Play / pause (Space)">▶</button>
+    <button id="bNext" title="Next frame (→)">⏭</button>
+    <input id="timeline" type="range" min="0" max="1" step="0.0001" value="0">
+    <span id="time">0.00 / 0.00 s</span>
+    <span id="speedWrap">Speed <input id="speed" type="range" min="0.05" max="2" step="0.05" value="1"><span id="speedVal">1.00×</span></span>
+  </footer>
+</section>
+</body>
+</html>
