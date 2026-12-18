@@ -18,8 +18,12 @@ function makeManager(resolveName) {
   const manager = new THREE.LoadingManager();
   manager.setURLModifier(url => {
     if (/^(blob:|data:)/.test(url)) return url;
-    return resolveName(baseName(url)) ?? url;
+    const name = baseName(url);
+    // No TGA decoder here: a .tga the model asks for may have been supplied as .png instead.
+    return resolveName(name) ?? (/\.tga$/i.test(name) ? resolveName(name.replace(/\.tga$/i, '.png')) : undefined) ?? url;
   });
+  // FBXLoader only loads .tga through a registered handler; a plain image loader picks up the .png stand-in.
+  manager.addHandler(/\.tga$/i, new THREE.TextureLoader(manager));
   return manager;
 }
 

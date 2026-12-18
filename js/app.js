@@ -230,6 +230,8 @@ function showImport() {
 async function importFiles(files) {
   if (state.route !== 'import') location.hash = '#/import';
   status('');
+  state.thumbBlob = null;
+  $('iThumb').removeAttribute('src');
   showLoading('Reading files…', null);
   try {
     const { object, animations, sourceName } = await loadFromFiles(files);
@@ -242,7 +244,8 @@ async function importFiles(files) {
       ...viewer.clips.map(c => el('option', { value: c.name, textContent: c.name })));
     $('iDefault').value = viewer.clips[viewer.current]?.name ?? '';
     $('dropHint').hidden = true;
-    setTimeout(captureThumb, 400);
+    await new Promise(r => setTimeout(r, 400)); // let the first frame of the clip render
+    await captureThumb();
   } catch (err) {
     console.error(err);
     status(err.message, 'err');
